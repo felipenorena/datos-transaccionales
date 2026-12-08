@@ -1,0 +1,29 @@
+CHAT BIDIRECCIONAL CON SOCKETS - Entrega 1 (Persistencia de Datos y Transaccionalidad)
+
+REQUISITOS: JDK 11 o superior (probado con Java 21).
+
+COMPILAR (desde esta carpeta):
+  mkdir bin
+  javac -encoding UTF-8 -d bin src/chat/*.java
+
+EJECUTAR (una consola por programa):
+  1) Servidor:   java -cp bin chat.Servidor 59420
+  2) Cliente 1:  java -cp bin chat.Cliente 127.0.0.1 59420 poli01
+  3) Cliente 2:  java -cp bin chat.Cliente 127.0.0.1 59420 poli03
+  (Si no se pasan argumentos, el cliente pregunta IP, puerto y nombre.)
+
+COMANDOS DEL CLIENTE:
+  /lista          usuarios conectados
+  /chat usuario   iniciar conversacion
+  chao            terminar conversacion y cerrar sesion
+
+PRUEBAS AUTOMATICAS (25 casos):
+  java -cp bin chat.PruebaIntegracion
+
+EN ECLIPSE: File > New > Java Project (PersistenciaTransaccional, JRE 11+),
+copiar la carpeta src/chat dentro de src/, y ejecutar Run As > Java Application
+sobre Servidor y luego sobre Cliente (una vez por usuario; en Run Configurations >
+Arguments puede poner: 127.0.0.1 59420 poli01).
+
+Si las tildes se ven mal en la consola de Windows: ejecutar antes "chcp 65001".
+Si el cliente esta en otro equipo: usar la IP del equipo servidor y abrir el puerto 59420 en su firewall.
